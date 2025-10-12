@@ -1,0 +1,124 @@
+.ride-detail-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.detail-header {
+  margin-bottom: 1.5rem;
+}
+
+.detail-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden; /* To contain the border-radius */
+}
+
+.detail-path {
+  background-color: #f9fafb;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.location-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0 0 0.25rem 0;
+}
+
+.location-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.arrow {
+  font-size: 2rem;
+  color: #9ca3af;
+  margin: 0 1.5rem;
+}
+
+.section {
+  padding: 1.5rem 2rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1rem 0;
+}
+
+.organizer-info p {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.passenger-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.passenger-tag {
+  background-color: #eef2ff;
+  color: #4338ca;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.no-passengers {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.confirmation-footer {
+  background-color: #f9fafb;
+  padding: 1rem 2rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-tag {
+  text-align: left;
+}
+
+.price-tag span {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.price-tag p {
+  margin: -5px 0 0 2px;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.confirm-button {
+  background-color: #22c55e;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.confirm-button:hover {
+  background-color: #16a34a;
+  transform: scale(1.05);
+}
