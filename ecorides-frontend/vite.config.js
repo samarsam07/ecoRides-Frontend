@@ -7,4 +7,8 @@ export default defineConfig({
   plugins: [react()
     ,tailwindcss()
   ],
+  define: {
+    // global: {}, // Option A: Define global as an empty object
+    global: 'globalThis', // Option B (Often better): Use the modern standard globalThis
+  },
 })

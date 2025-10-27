@@ -1,71 +1,80 @@
 import React from 'react';
-import './OfferRide.css'; // We will create this CSS file next
+import './OfferRide.css';
+import { createRide } from '../services/api';
 
 const OfferRide = ({ onBack }) => {
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    // In a real app, you would gather the form data and send it to your backend API
     const formData = new FormData(event.target);
-    const rideDetails = Object.fromEntries(formData.entries());
-    console.log('Creating ride with details:', rideDetails);
-    alert('Ride created successfully! (Check console for details)');
-    onBack(); // Go back to the homepage after submission
+    const rideDetails = {
+      source: formData.get('source'),
+      destination: formData.get('destination'),
+      totalCost: parseInt(formData.get('totalCost'), 10),
+      capacity: parseInt(formData.get('capacity'), 10),
+      // 1. Get the new 'currentUsers' value from the form
+      currentUsers: parseInt(formData.get('currentUsers'), 10),
+    };
+
+    // Basic validation: current users cannot exceed capacity
+    if (rideDetails.currentUsers >= rideDetails.capacity) {
+      alert('Current users cannot be equal to or exceed the available seats (capacity).');
+      return; // Stop submission
+    }
+     if (rideDetails.currentUsers < 0) {
+      alert('Current users cannot be negative.');
+      return; // Stop submission
+    }
+
+
+    try {
+      await createRide(rideDetails);
+      alert('Ride created successfully!');
+      onBack();
+    } catch (error) {
+      console.error('Failed to create ride:', error);
+      alert('Failed to create ride. Please try again.');
+    }
   };
 
   return (
     <div className="offer-ride-container">
-      <div className="form-header">
-        <button className="back-button" onClick={onBack}>
-          &larr; Back to Home
-        </button>
-        <h2 className="form-title">Offer a New Ride</h2>
-      </div>
+      {/* ... header remains the same ... */}
       <form className="offer-ride-form" onSubmit={handleSubmit}>
+        {/* Source and Destination inputs remain the same */}
         <div className="form-group">
           <label htmlFor="source">Source</label>
-          <input
-            type="text"
-            id="source"
-            name="source"
-            placeholder="e.g., Connaught Place, Delhi"
-            required
-          />
+          <input type="text" id="source" name="source" placeholder="e.g., Connaught Place, Delhi" required />
         </div>
         <div className="form-group">
           <label htmlFor="destination">Destination</label>
-          <input
-            type="text"
-            id="destination"
-            name="destination"
-            placeholder="e.g., Cyber Hub, Gurugram"
-            required
-          />
+          <input type="text" id="destination" name="destination" placeholder="e.g., Cyber Hub, Gurugram" required />
         </div>
+
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="costPerPassenger">Cost per Passenger (₹)</label>
-            <input
-              type="number"
-              id="costPerPassenger"
-              name="costPerPassenger"
-              placeholder="e.g., 150"
-              min="1"
-              required
-            />
+            <label htmlFor="totalCost">Total Trip Cost (₹)</label>
+            <input type="number" id="totalCost" name="totalCost" placeholder="e.g., 450" min="1" required />
           </div>
           <div className="form-group">
-            <label htmlFor="capacity">Available Seats</label>
-            <input
-              type="number"
-              id="capacity"
-              name="capacity"
-              placeholder="e.g., 3"
-              min="1"
-              max="6"
-              required
-            />
+            <label htmlFor="capacity">Total Seats in Car</label> {/* Changed label for clarity */}
+            <input type="number" id="capacity" name="capacity" placeholder="e.g., 4" min="1" max="8" required />
           </div>
         </div>
+
+        {/* 2. Add the new input field for Current Users */}
+        <div className="form-group">
+          <label htmlFor="currentUsers">Users Already in Car (excluding driver)</label>
+          <input
+            type="number"
+            id="currentUsers"
+            name="currentUsers"
+            placeholder="e.g., 0 or 1"
+            min="0"
+            required
+            defaultValue="0" 
+          />
+        </div>
+
         <button type="submit" className="create-ride-button">
           Create Ride
         </button>

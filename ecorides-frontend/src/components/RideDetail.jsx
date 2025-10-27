@@ -1,7 +1,12 @@
 import React from 'react';
+// Remove unused imports like useState, useEffect, RideChat, decodeJwt
 import './RideDetail.css';
 
+// Component only receives ride, onBack, onConfirmJoin
 const RideDetail = ({ ride, onBack, onConfirmJoin }) => {
+
+  // No more showChat state or useEffect needed here
+
   return (
     <div className="ride-detail-container">
       <div className="detail-header">
@@ -29,21 +34,20 @@ const RideDetail = ({ ride, onBack, onConfirmJoin }) => {
           <h4 className="section-title">Organizer Details</h4>
           <div className="organizer-info">
             <p>
-              <strong>Name:</strong> {ride.organizer.name}
-            </p>
-            <p>
-              <strong>Contact:</strong> {ride.organizer.phone}
+              <strong>Name:</strong> {ride.organizerName}
             </p>
           </div>
         </div>
 
         {/* Passengers Info */}
         <div className="section">
-          <h4 className="section-title">Who's Going ({ride.passengers.length}/{ride.capacity})</h4>
+          <h4 className="section-title">Who's Going ({ride.passengers?.length || 0}/{ride.capacity})</h4>
           <div className="passenger-list">
-            {ride.passengers.length > 0 ? (
+            {(ride.passengers && ride.passengers.length > 0) ? (
               ride.passengers.map((passenger, index) => (
-                <div key={index} className="passenger-tag">{passenger.name}</div>
+                <div key={passenger.userId || index} className="passenger-tag">
+                  {passenger.userName}
+                </div>
               ))
             ) : (
               <p className="no-passengers">Be the first to join!</p>
@@ -51,14 +55,15 @@ const RideDetail = ({ ride, onBack, onConfirmJoin }) => {
           </div>
         </div>
 
-        {/* Action Button */}
+        {/* Action Button - Only Join */}
         <div className="confirmation-footer">
           <div className="price-tag">
             <span>₹{ride.costPerPassenger}</span>
             <p>per seat</p>
           </div>
+          {/* Removed button group, only join button remains */}
           <button className="confirm-button" onClick={onConfirmJoin}>
-            Confirm & Pay to Join
+            Request to Join Ride
           </button>
         </div>
       </div>

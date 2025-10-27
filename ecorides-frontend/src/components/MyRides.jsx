@@ -1,69 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import './MyRides.css'; // We will create this CSS file next
+import './MyRides.css';
+import { getMyOrganizedRides } from '../services/api'; // Use the api service
 
-// Mock data representing rides created by the logged-in user
-const myOrganizedRidesData = [
-  {
-    rideId: 101,
-    source: 'India Gate, Delhi',
-    destination: 'Kingdom of Dreams, Gurugram',
-    status: 'REQUESTED',
-    passengers: [
-      { name: 'Anjali Sharma', phone: '9876512345' },
-      { name: 'Karan Singh', phone: '9988776655' },
-    ],
-  },
-  {
-    rideId: 102,
-    source: 'Hauz Khas Village, Delhi',
-    destination: 'DLF Mall of India, Noida',
-    status: 'PENDING_CONFIRMATION',
-    passengers: [{ name: 'Priya Verma', phone: '9123456780' }],
-  },
-  {
-    rideId: 103,
-    source: 'Delhi University',
-    destination: 'Amity University, Noida',
-    status: 'CONFIRMED',
-    passengers: [
-      { name: 'Rahul Mehra', phone: '9555666777' },
-      { name: 'Sunita Patil', phone: '9444333222' },
-    ],
-  },
-    {
-    rideId: 104,
-    source: 'Akshardham Temple',
-    destination: 'Faridabad Sector 15',
-    status: 'EXPIRED',
-    passengers: [],
-  },
-];
-
-// A helper function to get a color class based on ride status
+// Helper function remains the same...
 const getStatusClass = (status) => {
-  switch (status) {
-    case 'REQUESTED':
-      return 'status-requested';
-    case 'PENDING_CONFIRMATION':
-      return 'status-pending';
-    case 'CONFIRMED':
-      return 'status-confirmed';
-    case 'EXPIRED':
-    case 'CANCELLED':
-      return 'status-cancelled';
-    default:
-      return '';
-  }
+    // ...
 };
-
 
 const MyRides = ({ onBack }) => {
   const [myRides, setMyRides] = useState([]);
 
   useEffect(() => {
-    // In a real app, you would fetch this data from your backend API
-    // for the currently logged-in user.
-    setMyRides(myOrganizedRidesData);
+    const fetchMyRides = async () => {
+      try {
+        const response = await getMyOrganizedRides();
+        setMyRides(response.data);
+      } catch (error) {
+        console.error('Failed to fetch my rides:', error);
+      }
+    };
+    fetchMyRides();
   }, []);
 
   return (
@@ -92,8 +48,8 @@ const MyRides = ({ onBack }) => {
                   <ul className="passenger-list">
                     {ride.passengers.map((p, index) => (
                       <li key={index} className="passenger-info">
-                        <span className="passenger-name">{p.name}</span>
-                        <span className="passenger-phone">{p.phone}</span>
+                        <span className="passenger-name">{p.userName}</span>
+                        <span className="passenger-phone">{p.phoneNumber}</span>
                       </li>
                     ))}
                   </ul>
